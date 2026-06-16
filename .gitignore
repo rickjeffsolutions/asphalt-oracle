@@ -1,0 +1,87 @@
+# asphalt-oracle .gitignore
+# started from github template, heavily mutilated since — don't ask
+
+# --- python garbage ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# virtualenvs (Reza keeps committing his venv AGAIN, this is for you buddy)
+venv/
+.venv/
+env/
+ENV/
+.env.local
+.env.*.local
+
+# --- secrets / keys (добавил после инцидента в феврале) ---
+.env
+.env.production
+secrets.yaml
+secrets.yml
+config/local_keys.py
+*_credentials.json
+service_account*.json
+# TODO: move all keys to vault before the sprint review (JIRA-8827)
+
+# --- model stuff ---
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.pkl
+model_weights/
+runs/
+lightning_logs/
+# these are HUGE, do not commit. Dmitri already broke the repo once, 2024-11-03
+*.onnx
+*.tflite
+
+# --- road scan data / raw inputs (너무 커서 git에 넣지 마) ---
+data/raw/
+data/processed/
+*.las
+*.laz
+*.tif
+*.tiff
+lidar_cache/
+scan_dumps/
+
+# --- IDE / editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- test artifacts ---
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.log
+logs/
+
+# --- jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# temp / scratch (embarrassing)
+scratch/
+tmp/
+temp/
+TODO_delete_this/
+*_TEMP.*
+playground_*.py
+# pourquoi ces fichiers existent encore??
+old_experiments/
